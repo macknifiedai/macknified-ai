@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.macknified.com/</loc>
-    <lastmod>2026-10-14T05:22:19.521Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://www.macknified.com/privacy-policy/</loc>
-    <lastmod>2026-10-14T04:43:40.515Z</lastmod>
+    <lastmod>2026-12-14T06:36:30.219Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://www.macknified.com/terms-of-service/</loc>
-    <lastmod>2026-10-14T04:37:25.646Z</lastmod>
+    <lastmod>2026-12-14T06:35:54.483Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.macknified.com/</loc>
+    <lastmod>2026-12-06T17:00:41.872Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>
