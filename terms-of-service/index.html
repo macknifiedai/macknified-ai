@@ -17,14 +17,18 @@
 <script data-lp-token-hydrate>
 (function(){try{
   var slug="lp-mr3tkcrm-djpjl-copy-1783017680675";
+  var SITEK="";
   var SK='lp_access_'+slug;
   var map={access_token:'lp_pw_',allowlist_access_token:'lp_al_',pin_access_token:'lp_pin_',paywall_access_token:'lp_paid_'};
+  function siteTok(){try{return SITEK?localStorage.getItem(SITEK):null;}catch(e){return null;}}
   var u=new URL(location.href);var found=null;var changed=false;
-  Object.keys(map).forEach(function(p){var v=u.searchParams.get(p);if(v){found=v;try{localStorage.setItem(map[p]+slug,v);}catch(e){}u.searchParams.delete(p);changed=true;}});
+  var PINP=true;
+  if(!PINP){try{localStorage.removeItem('lp_pin_'+slug);if(SITEK)localStorage.removeItem(SITEK);}catch(e){}}
+  Object.keys(map).forEach(function(p){var v=u.searchParams.get(p);if(v){found=v;try{if(PINP||p!=='pin_access_token'){localStorage.setItem(map[p]+slug,v);if(SITEK&&p==='pin_access_token')localStorage.setItem(SITEK,v);}}catch(e){}if(p==='pin_access_token'){try{sessionStorage.setItem('lp_fresh_'+slug,'1');}catch(e){}}u.searchParams.delete(p);changed=true;}});
   if(found){try{sessionStorage.setItem(SK,found);}catch(e){}}
-  else{try{if(!sessionStorage.getItem(SK)){var t=localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug);if(t)sessionStorage.setItem(SK,t);}}catch(e){}}
+  else{try{if(!sessionStorage.getItem(SK)){var t=localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();if(t)sessionStorage.setItem(SK,t);}}catch(e){}}
   if(changed){try{history.replaceState(null,'',u.toString());}catch(e){}}
-  function getTok(){try{return sessionStorage.getItem(SK)||localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug);}catch(e){return null;}}
+  function getTok(){try{return sessionStorage.getItem(SK)||localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();}catch(e){return null;}}
   function needsToken(url,method){if(!url)return false;var s=String(url);var m=(method||'GET').toUpperCase();var isSheetWrite=(m==='POST'||m==='PATCH'||m==='PUT'||m==='DELETE')&&/\/sheet-rows(\/|$|\?)/.test(s);var isSheetRead=/\/sheet-data(\/|$|\?)/.test(s);var isLlm=/\/api\/landing-pages\/public\/[^/]+\/(llm|llm-config)(\/|$|\?)/.test(s);return isSheetWrite||isSheetRead||isLlm;}
   if(window.fetch){var _f=window.fetch;window.fetch=function(input,init){try{var url=typeof input==='string'?input:(input&&input.url)||'';var method=(init&&init.method)||(input&&input.method)||'GET';if(needsToken(url,method)){var tok=getTok();if(tok){init=init||{};var h=new Headers(init.headers||(typeof input!=='string'?input.headers:undefined)||{});if(!h.has('X-Landing-Page-Token'))h.set('X-Landing-Page-Token',tok);init.headers=h;}}}catch(e){}return _f.call(this,input,init);};}
   if(window.XMLHttpRequest){var _o=XMLHttpRequest.prototype.open;var _s=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,u){this.__lpM=m;this.__lpU=u;return _o.apply(this,arguments);};XMLHttpRequest.prototype.send=function(){try{if(needsToken(this.__lpU,this.__lpM)){var tok=getTok();if(tok)this.setRequestHeader('X-Landing-Page-Token',tok);}}catch(e){}return _s.apply(this,arguments);};}
@@ -211,7 +215,7 @@
       overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
       function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
       var subTxt=successSubtext||('Thank you for purchasing '+pName+'.');
-      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-pay-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-pay-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
       document.body.appendChild(overlay);
       var pBtn=document.getElementById('lp-pay-success-btn');
       if(pBtn){pBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
@@ -288,7 +292,7 @@
       overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
       function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
       var subTxt=successSubtext||'Thank you for your order.';
-      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Order Confirmed!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-cart-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Order Confirmed!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-cart-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
       document.body.appendChild(overlay);
       var cBtn=document.getElementById('lp-cart-success-btn');
       if(cBtn){cBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
@@ -296,10 +300,7 @@
   });
 })();
 </script>
-<script data-widget-config>
-  window.WidgetConfig = {"widgetId":"37114762","launcherType":"tab","primaryColor":"#4890ed","tabPosition":"right","tabLabel":"Chat","customFooterText":"Powered by Macknified AI"};
-</script>
-<script src="https://app.macknified.com/widget.js" data-widget="37114762" async></script>  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body data-section="terms-of-service">
 
@@ -310,7 +311,7 @@
 
   <h1>Terms of Service</h1>
 
-  <p class="meta">Last updated: July 2, 2026</p>
+  <p class="meta">Last updated: November 6, 2026</p>
 
   <!-- ============================================================================ -->
   <!-- TABLE OF CONTENTS: Quick navigation to major sections                       -->
@@ -332,6 +333,8 @@
       <li><a href="#indemnification">Indemnification</a></li>
       <li><a href="#google-api">Google API Data Usage</a></li>
       <li><a href="#sms">Platform SMS Usage</a></li>
+      <li><a href="#sms-terms">SMS Terms</a></li>
+      <li><a href="#glasspass">GlassPass Wallet Pass Services</a></li>
       <li><a href="#changes">Changes to Terms</a></li>
       <li><a href="#governing-law">Governing Law</a></li>
       <li><a href="#disputes">Dispute Resolution</a></li>
@@ -630,6 +633,63 @@
     </p>
   </section>
 
+  <section id="sms-terms">
+    <h2>SMS Terms</h2>
+    <p><strong>Program.</strong> Macknified AI (Macknified LLC) sends text messages to people who opt in on a Macknified AI form or web page, including replies to inquiries, demo and appointment scheduling, account and order notices, and occasional offers about Macknified AI products and services.</p>
+    <p><strong>Consent.</strong> Consent to receive text messages is not a condition of any purchase. You opt in by checking the SMS consent box and submitting your phone number.</p>
+    <p><strong>Message frequency.</strong> Message frequency varies.</p>
+    <p><strong>Costs.</strong> Message and data rates may apply.</p>
+    <p><strong>Opt out.</strong> Reply STOP to any message to stop receiving texts. You will receive one confirmation message and no further texts unless you opt in again.</p>
+    <p><strong>Help.</strong> Reply HELP for help, or contact support@macknified.com.</p>
+    <p><strong>Carriers.</strong> Carriers are not liable for delayed or undelivered messages.</p>
+    <p><strong>Privacy.</strong> See our Privacy Policy for how we handle your information. We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes.</p>
+  </section>
+
+  <section id="glasspass">
+    <h2>GlassPass Wallet Pass Services</h2>
+
+    <p>
+      This section applies if you subscribe to or use GlassPass, the Macknified AI service for creating and managing Apple Wallet and Google Wallet passes ("Passes"), such as loyalty, punch, points, coupon, membership, event ticket, prepaid balance, business card, delivery reward, and employee passes. It adds to the rest of these Terms. If this section conflicts with another section on a GlassPass matter, this section controls.
+    </p>
+
+    <p>
+      <strong>Fees.</strong> GlassPass plans, usage limits, and prices are shown at the time of purchase. The Subscription and Payments section of these Terms applies to monthly and yearly plans. Paid setup fees, including the optional $499 one-time guided setup fee offered with the monthly plan, are non-refundable once paid, except where required by applicable law. If your plan includes guided setup at no additional charge, no setup fee applies to that included session.
+    </p>
+
+    <p>
+      <strong>Your Passes and your customers.</strong> You are the business offering each Pass and are solely responsible for:
+    </p>
+    <ul>
+      <li>Your offers, rewards, balances, prices, expiration dates, program terms, and honoring them;</li>
+      <li>Obtaining all notices and consents required for the data you collect and the notifications you send to Pass holders;</li>
+      <li>Complying with laws that apply to your program, including consumer protection, marketing, privacy, employment, and gift card or stored-value laws;</li>
+      <li>The accuracy and legality of the names, logos, images, and other content you place on a Pass.</li>
+    </ul>
+    <p>
+      Macknified LLC is not a party to the relationship between you and your Pass holders and is not responsible for your offers or rewards.
+    </p>
+
+    <p>
+      <strong>Notifications and availability.</strong> Pass updates and push notifications are provided on a best-effort basis. Delivery and display depend on the Pass holder's device, settings, and connection, and on Apple and Google services. Macknified LLC does not guarantee that any Pass update or notification will be delivered or seen.
+    </p>
+
+    <p>
+      <strong>Apple and Google.</strong> Apple Wallet and Google Wallet are provided by third parties that are not affiliated with Macknified LLC and do not sponsor or endorse GlassPass. Their features and requirements may change, which may affect how Passes look or work. Apple and Google may have their own terms that apply to you and your Pass holders.
+    </p>
+
+    <p>
+      <strong>Scanner links and join links.</strong> Staff scanner links may work without a login. You are responsible for sharing them only with authorized staff, keeping them private, and promptly replacing or disabling any link that may have been exposed, and for activity carried out through your links.
+    </p>
+
+    <p>
+      <strong>Optional features.</strong> If you turn on features such as receipt scanning, member verification photos, employee credentials, or prepaid balances, you are responsible for deciding whether they are appropriate for your business, for obtaining any permission they require, and for reviewing their results. Employee credentials and photos are visual verification tools only and are not background checks, identity verification services, or facial recognition.
+    </p>
+
+    <p>
+      <strong>Cancellation.</strong> If your subscription ends, Passes you issued may stop updating, and scanning, sign-up, and notification features may stop working. You are responsible for telling your Pass holders about any effect on their rewards or balances, and for any obligations you owe them.
+    </p>
+  </section>
+
   <!-- ============================================================================ -->
   <!-- CHANGES SECTION: Notice of updates to these Terms                           -->
   <!-- ============================================================================ -->
@@ -686,8 +746,6 @@
     <div class="contact-info">
       <p><strong>Macknified LLC d/b/a Macknified AI</strong></p>
       <p><strong>Email:</strong> support@macknified.com</p>
-      <p><strong>Phone:</strong></p>
-      <p><strong>Mailing Address:</strong></p>
     </div>
   </section>
 
